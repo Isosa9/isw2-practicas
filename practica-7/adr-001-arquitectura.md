@@ -85,6 +85,20 @@ No se seleccionan microservicios porque su complejidad operativa inicial no se j
 
 ## 5. Diagrama de arquitectura
 
-![Diagrama de caso](<mermaid-diagram (6).png>)
+
+```mermaid
+flowchart TD
+    U[Usuarios] --> LB[Balanceador de carga]
+    LB --> A1[Aplicación réplica 1]
+    LB --> A2[Aplicación réplica 2]
+    A1 --> C[Cache compartida]
+    A2 --> C
+    C -->|Si no existe el dato| DB[(Base de datos)]
+    DB -->|Resultado| C
+    A1 -->|Ventas y reservas| DB
+    A2 -->|Ventas y reservas| DB
+```
 
 La caché se utiliza para consultas repetidas. Las operaciones críticas de venta y disponibilidad de asientos consultan la información consistente de la base de datos.
+
+
