@@ -1,0 +1,23 @@
+
+name: CI
+
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Ejecutar pruebas de la práctica 4
+        run: node practica-4/fiados.test.js
+
+      - name: Ejecutar pruebas de la práctica 5
+        run: node practica-5/enfermo.test.js
