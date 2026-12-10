@@ -53,3 +53,31 @@ test('Lanza error cuando el monto es negativo', () => {
 test('Lanza error cuando los días no son un número', () => {
     assertThrows(() => calcularMora(1000, 'cinco'), TypeError);
 });
+
+
+const { calcularMoraConAbono } = require('./fiados');
+
+// NUEVOS TESTS: ABONOS PARCIALES
+
+test('Calcula la mora sobre el saldo después de un abono parcial', () => {
+    assertEqual(calcularMoraConAbono(10000, 2000, 5), 400);
+});
+
+test('No cobra mora cuando el abono cancela toda la deuda', () => {
+    assertEqual(calcularMoraConAbono(10000, 10000, 5), 0);
+});
+
+test('Rechaza un abono mayor que la deuda', () => {
+    assertThrows(() => calcularMoraConAbono(10000, 12000, 5), RangeError);
+});
+
+test('Rechaza un abono negativo', () => {
+    assertThrows(() => calcularMoraConAbono(10000, -500, 5), RangeError);
+});
+
+test('No cobra mora cuando no hay días vencidos', () => {
+    assertEqual(calcularMoraConAbono(10000, 2000, 0), 0);
+});
+
+
+
